@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple E-Commerce</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #03070e;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: #172033;
+            padding: 25px;
+            font-weight: bold;
+        }
+
+        .navbar {
+            background-color: #263449 !important;
+        }
+
+        .nav-link {
+            color: rgb(241, 232, 232) !important;
+            margin-right: 15px;
+        }
+
+        .nav-link:hover {
+            color: #ffc107 !important;
+        }
+
+        .product-section {
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+
+        .section-heading {
+            color: #172033;
+            font-weight: bold;
+        }
+
+        @media (max-width: 576px) {
+            header {
+                font-size: 32px !important;
+                padding: 20px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="display-3 text-center text-warning">
+        Simple E-Commerce
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+
+            <ul class="navbar-nav me-auto flex-row gap-2">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="./index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="./aboutUs.html">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="./contactUs.html">Contact Us</a>
+                </li>
+
+            </ul>
+
+            <a href="cart.html" class="btn btn-warning">
+              Cart (<span id="cartCount">0</span>)
+            </a>
+        </div>
+    </nav>
+
+
+<!-- Add Product Form -->
+<div class="container mt-5">
+
+    <div class="card shadow border-0">
+
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">Add New Product</h4>
+        </div>
+
+        <div class="card-body ">
+
+            <form id="productForm">
+
+                <div class="row">
+
+                    <!-- Product Title -->
+                    <div class="col-md-6 mb-3">
+                        <label for="title" class="form-label">
+                            Product Title
+                        </label>
+
+                        <input type="text" class="form-control"
+                            id="title" placeholder="Enter product title"
+                            required>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="col-md-6 mb-3">
+                        <label for="category" class="form-label">
+                            Category
+                        </label>
+
+                        <select class="form-select" id="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Cloths">Cloths</option>
+                            <option value="Accessories">Accessories</option>
+                        </select>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="col-md-6 mb-3">
+                        <label for="price" class="form-label">
+                            Price
+                        </label>
+
+                        <input type="number" class="form-control"
+                            id="price" placeholder="Enter price"
+                            min="1" required>
+                    </div>
+
+                    <!-- Quantity -->
+                    <div class="col-md-6 mb-3">
+                        <label for="Quality" class="form-label">
+                            Quantity
+                        </label>
+
+                        <input type="number" class="form-control"
+                            id="Quality" placeholder="Enter quantity"
+                            min="1" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Add Product
+                </button>
+
+                <button type="reset" class="btn btn-secondary">
+                    Clear
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+
+    
+    <div class="container product-section">
+
+        <h2 class="text-center section-heading mb-4">
+           
+        </h2>
+
+        <div class="row g-4" id="renderProduct"></div>
+
+    </div>
+
+    
+    <script src="script.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
